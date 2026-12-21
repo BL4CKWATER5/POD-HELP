@@ -1,0 +1,419 @@
+6→S
+1.5→T
+8→H
+2500→P
+85→U
+AxesOff
+FnOff :PlotsOff :GridOff
+0-132→Xmin
+132→Xmax
+0-82→Ymin
+82→Ymax
+BackgroundOff
+ClrDraw
+TextColor(12)
+Text(0-1,2,18,"POINT OF DISPENSING")
+Text(0-1,21,6,"THROUGHPUT CALCULATOR")
+Text(124,51,"CREATED BY BL4CKWATER5")
+Circle(0,9,16,12,2)
+Circle(0-15,0-17,16,12,2)
+Circle(15,0-17,16,12,2)
+Line(0-13,2,0-7,0-5,1,12,2)
+Line(0-7,0-5,7,0-5,1,12,2)
+Line(7,0-5,13,2,1,12,2)
+Line(0-1,0-21,0-1,0-12,1,12,2)
+Line(0-1,0-12,0-5,0-6,1,12,2)
+Line(0-5,0-6,0-11,0-3,1,12,2)
+Line(1,0-21,1,0-12,1,12,2)
+Line(1,0-12,5,0-6,1,12,2)
+Line(5,0-6,11,0-3,1,12,2)
+Line(0-4,25,4,25,1,20,2)
+Line(0-31,0-21,0-26,0-29,1,20,2)
+Line(31,0-21,26,0-29,1,20,2)
+Line(0-4,0-7,4,0-7,1,20,2)
+Line(0-4,0-9,4,0-9,1,20,2)
+Line(0-2,0-5,2,0-5,1,20,2)
+Line(0-2,0-11,2,0-11,1,20,2)
+Circle(0,0-8,7,12,2)
+Line(0,0-8,0,0-28,1,20,2)
+Line(0,0-8,19,3,1,20,2)
+Line(0,0-8,0-19,3,1,20,2)
+Text(0-1,142,54,"PRESS ANY KEY")
+getKey
+Repeat getKey
+End
+Lbl M
+ClrHome
+Menu("PODCALC v1.0","RUN / CALC",1,"SENSITIVITY +-2",2,"PRESETS",3,"FIELD GUIDE",5,"HELP / RESET",4,"QUIT",9)
+Lbl 1
+ClrHome
+Output(1,1,"ENTER POD PARAMETERS")
+Output(2,1,"S:")
+Output(2,3,S)
+Output(2,7,"T:")
+Output(2,9,round(T,2))
+Output(2,16,"H:")
+Output(2,18,round(H,1))
+Output(3,1,"P:")
+Output(3,3,P)
+Output(3,14,"OPS%:")
+Output(3,19,U)
+Output(4,1,"ENTER -1 TO GO BACK")
+Disp "","","",""
+Lbl 11
+Input "STATIONS(1-99):",A
+round(A,0)→A
+While (A<1 or A>99) and A≠0-1
+Disp "USE 1-99 (-1=BACK)"
+Input "STATIONS(1-99):",A
+round(A,0)→A
+End
+If A=0-1
+Goto M
+A→S
+Lbl 12
+Input "MIN/UNIT (>0):",A
+While A≤0 and A≠0-1
+Disp "MUST BE >0 (-1=BACK)"
+Input "MIN/UNIT (>0):",A
+End
+If A=0-1
+Goto 11
+A→T
+Lbl 13
+Input "OP HOURS (>0):",A
+While A≤0 and A≠0-1
+Disp "MUST BE >0 (-1=BACK)"
+Input "OP HOURS (>0):",A
+End
+If A=0-1
+Goto 12
+A→H
+Lbl 14
+Input "TARGET(0=NA):",A
+round(A,0)→A
+While A<0 and A≠0-1
+Disp "USE >=0 (-1=BACK)"
+Input "TARGET(0=NA):",A
+round(A,0)→A
+End
+If A=0-1
+Goto 13
+A→P
+Lbl 15
+Input "OPS % (10-100):",A
+round(A,0)→A
+While (A<10 or A>100) and A≠0-1
+Disp "USE 10-100 (-1=BACK)"
+Input "OPS % (10-100):",A
+round(A,0)→A
+End
+If A=0-1
+Goto 14
+A→U
+Lbl C
+60/T→R
+S*R→Q
+Q*(U/100)→W
+Q*H→M
+W*H→C
+If P>0
+Then
+P/W→D
+round(P/(R*(U/100)*H),4)→X
+int(X)+(fPart(X)>0)→N
+min(100,round(100*C/P,0))→F
+Else
+0→D
+0→N
+U→F
+End
+ClrHome
+Output(1,1,"POD SUMMARY")
+Output(1,21,U)
+Output(1,25,"%")
+Output(2,1,"S:")
+Output(2,3,S)
+Output(2,7,"T:")
+Output(2,9,round(T,2))
+Output(2,16,"H:")
+Output(2,18,round(H,1))
+Output(3,1,"RATE/STN/HR:")
+Output(3,14,round(R,1))
+Output(4,1,"TOT MAX /HR:")
+Output(4,14,round(Q,1))
+Output(5,1,"TOT OPS /HR:")
+Output(5,14,round(W,1))
+Output(6,1,"MAX CAP:")
+Output(6,14,round(M,0))
+Output(7,1,"OPS CAP:")
+Output(7,14,round(C,0))
+If P>0
+Then
+Output(8,1,"HRS TO CLR:")
+Output(8,14,round(D,1))
+If C≥P
+Then
+Output(9,1,"SURPLUS:")
+Output(9,14,round(C-P,0))
+Else
+Output(9,1,"SHORT:")
+Output(9,14,round(P-C,0))
+End
+Output(10,1,"NEED STN:")
+Output(10,11,N)
+Output(10,18,"[ENTER]")
+Else
+Output(8,1,"TARGET POP: NONE")
+Output(9,1,"SET P>0 FOR GAP")
+Output(10,1,"[ENTER] FOR BAR CHART")
+End
+Pause :ClrHome
+Output(1,3,"POD CAPACITY STATUS")
+If P=0
+Then
+Output(3,3,"NO TARGET - UTIL:")
+Output(3,21,U)
+Output(3,24,"%")
+Else
+If C≥P
+Then
+Output(3,3,"ON TARGET  SURPLUS")
+Output(4,3,round(C-P,0))
+Else
+If F≥75
+Then
+Output(3,3,"NEAR TARGET  SHORT")
+Output(4,3,round(P-C,0))
+Else
+Output(3,3,"UNDER CAP    SHORT")
+Output(4,3,round(P-C,0))
+End
+End
+End
+Output(6,2,"[")
+For(I,1,20)
+If I*5≤F
+Then
+Output(6,I+2,"#")
+Else
+Output(6,I+2,"-")
+End
+End
+Output(6,23,"]")
+Output(7,3,F)
+Output(7,7,"%")
+If P>0
+Then
+Output(8,3,"NEEDED:")
+Output(8,11,N)
+Output(8,15,"CUR:")
+Output(8,19,S)
+Else
+Output(8,3,"OPS/HR:")
+Output(8,11,round(W,1))
+End
+Output(10,4,"PRESS ENTER FOR MENU")
+Pause :Goto M
+Lbl 2
+ClrHome
+Output(1,1,"STATION SENSITIVITY")
+Output(2,1,"STN  OPS/HR   CAP   HR")
+4→J
+For(I,S-2,S+2)
+If I≥1
+Then
+I*(60/T)*(U/100)→W
+Output(J,1,I)
+If I=S
+Output(J,3,"*")
+Output(J,6,round(W,0))
+Output(J,13,round(W*H,0))
+If P>0
+Then
+Output(J,20,round(P/W,1))
+Else
+Output(J,20,"NA")
+End
+J+1→J
+End
+End
+Output(9,1,"* CURRENT  U%:")
+Output(9,16,U)
+Output(10,1,"[ENTER] FOR MENU")
+Pause :Goto M
+Lbl 3
+ClrHome
+Menu("POD PRESETS","SMALL 4S 2M 8H",31,"MED 8S 1.5M 10H",32,"DRIVE-THRU 6S",33,"MASS VAX 12S",34,"BACK",M)
+Lbl 31
+4→S
+2→T
+8→H
+1000→P
+85→U
+Goto C
+Lbl 32
+8→S
+1.5→T
+10→H
+2500→P
+85→U
+Goto C
+Lbl 33
+6→S
+3→T
+8→H
+800→P
+80→U
+Goto C
+Lbl 34
+12→S
+2.5→T
+12→H
+3000→P
+85→U
+Goto C
+Lbl 5
+ClrHome
+Output(1,1,"FIELD GUIDE 1/10: INPUTS")
+Output(2,1,"==========================")
+Output(3,1,"S: OPEN STATIONS OR LANES")
+Output(4,1,"T: MIN PER 1 PERSON/CAR")
+Output(5,1,"H: HOURS POD IS OPEN")
+Output(6,1,"P: TOTAL GOAL (0=NONE)")
+Output(7,1,"U: OPS % (85% REALISTIC)")
+Output(9,1,"* USE SLOWEST STEP FOR T")
+Output(10,1,"[ANY KEY] NEXT (2/10)")
+getKey
+Repeat getKey
+End
+ClrHome
+Output(1,1,"FIELD GUIDE 2/10: FORMULAS")
+Output(2,1,"==========================")
+Output(3,1,"1STN/HR = 60 / T")
+Output(4,1,"MAX/HR  = S * (60 / T)")
+Output(5,1,"OPS/HR  = MAX/HR*(U/100)")
+Output(7,1,"OPS CAP = OPS/HR * H")
+Output(8,1,"HRS CLR = P / OPS/HR")
+Output(9,1,"NEED S  = P/((60/T)*U%*H)")
+Output(10,1,"[ANY KEY] NEXT (3/10)")
+getKey
+Repeat getKey
+End
+ClrHome
+Output(1,1,"FIELD GUIDE 3/10: LAYOUT")
+Output(2,1,"==========================")
+Output(3,1,"> ONE-WAY TRAFFIC ONLY")
+Output(4,1,"  NEVER CROSS IN/OUT PATHS")
+Output(6,1,"> STATION ORDER:")
+Output(7,1,"  GREET-TRIAGE-SCREEN-DISP")
+Output(10,1,"[ANY KEY] NEXT (4/10)")
+getKey
+Repeat getKey
+End
+ClrHome
+Output(1,1,"FIELD GUIDE 4/10: LANES")
+Output(2,1,"==========================")
+Output(3,1,"> SPLIT FAST VS ASSISTED")
+Output(4,1,"  KEEPS FAST LINES MOVING")
+Output(6,1,"> ISOLATE SICK VISITORS")
+Output(7,1,"  SEND TO MED EVAL EARLY")
+Output(10,1,"[ANY KEY] NEXT (5/10)")
+getKey
+Repeat getKey
+End
+ClrHome
+Output(1,1,"FIELD GUIDE 5/10: HOH/ADA")
+Output(2,1,"==========================")
+Output(3,1,"> HEAD OF HOUSEHOLD (HOH):")
+Output(4,1,"  1 PICKUP = 2.5-3 PEOPLE")
+Output(6,1,"> CLEAR SIGNS AT TURNS")
+Output(7,1,"  ADA ACCESS + INTERPRETER")
+Output(10,1,"[ANY KEY] NEXT (6/10)")
+getKey
+Repeat getKey
+End
+ClrHome
+Output(1,1,"FIELD GUIDE 6/10: SPEED")
+Output(2,1,"==========================")
+Output(3,1,"> SLOWEST STEP SETS RATE")
+Output(4,1,"  USE SLOWEST MIN FOR T")
+Output(6,1,"> PRE-FILL FORMS IN LINE")
+Output(7,1,"  SAVES TIME AT STATIONS")
+Output(10,1,"[ANY KEY] NEXT (7/10)")
+getKey
+Repeat getKey
+End
+ClrHome
+Output(1,1,"FIELD GUIDE 7/10: QUEUES")
+Output(2,1,"==========================")
+Output(3,1,"> IF WAIT EXCEEDS 15 MIN:")
+Output(4,1,"  ADD LANE OR MOVE COMPLEX")
+Output(6,1,"> 15-MIN FIELD CHECK:")
+Output(7,1,"  EXITS IN 15M X 4 = /HR")
+Output(10,1,"[ANY KEY] NEXT (8/10)")
+getKey
+Repeat getKey
+End
+ClrHome
+Output(1,1,"FIELD GUIDE 8/10: OPS %")
+Output(2,1,"==========================")
+Output(3,1,"> OPS% COVERS BREAKS,")
+Output(4,1,"  RESUPPLY + SHIFT HANDOFF")
+Output(6,1,"> USE 85% FOR NORMAL OPS")
+Output(7,1,"  USE 75% IF TIRED OR COLD")
+Output(10,1,"[ANY KEY] NEXT (9/10)")
+getKey
+Repeat getKey
+End
+ClrHome
+Output(1,1,"FIELD GUIDE 9/10: STAFF")
+Output(2,1,"==========================")
+Output(3,1,"> KEEP DISPENSERS AT TABLE")
+Output(4,1,"  RUNNERS HANDLE RESUPPLY")
+Output(6,1,"> REORDER AT 25% STOCK")
+Output(7,1,"  TREAT STAFF/FAMILY FIRST")
+Output(10,1,"[ANY KEY] NEXT (10/10)")
+getKey
+Repeat getKey
+End
+ClrHome
+Output(1,1,"FIELD GUIDE 10/10: SAFETY")
+Output(2,1,"==========================")
+Output(3,1,"> DRIVE-THRU: WATCH CO GAS")
+Output(4,1,"  KEEP PULL-OFF BAY OPEN")
+Output(6,1,"> KEEP ROAD ENTRY CLEAR")
+Output(7,1,"  LOG DOSE/WASTE/REACTIONS")
+Output(10,1,"[ANY KEY] MAIN MENU")
+getKey
+Repeat getKey
+End
+Goto M
+Lbl 4
+ClrHome
+Output(1,1,"PODCALC HELP / LEGEND")
+Output(2,1,"S: ACTIVE STATIONS")
+Output(3,1,"T: MIN PER PERSON/CAR")
+Output(4,1,"H: OPERATING HOURS")
+Output(5,1,"P: TARGET POP (0=NA)")
+Output(6,1,"U: OPS % (85%=SUSTAIN)")
+Output(7,1,"OPS/HR=S*(60/T)*(U/100)")
+Output(8,1,"-1 IN INPUTS = GO BACK")
+Output(9,1,"[ENTER] NEXT")
+Pause :Menu("RESET DEFAULTS?","NO - MENU",M,"YES - RESET",41)
+Lbl 41
+6→S
+1.5→T
+8→H
+2500→P
+85→U
+Goto M
+Lbl 9
+ClrDraw
+BackgroundOff
+AxesOn :FnOn :GridOff
+TextColor(12)
+ZStandard
+ClrHome
+Disp "PODCALC CLOSED"
+Stop
