@@ -1,4 +1,4 @@
-# PODCALC v1.0 — Point of Dispensing Throughput Calculator
+# POD HELP v1.0 — Point of Dispensing Throughput Calculator
 
 A self-contained, offline **TI-BASIC** planning and field-operations tool for the **TI-84 Plus CE**. Built for public health emergency preparedness (PHEP), mass vaccination clinics, drive-thru PODs, and Strategic National Stockpile (SNS) dispensing operations.
 
@@ -27,7 +27,7 @@ Created by **BL4CKWATER5**.
 3. Drag `PODCALC.8xp` onto your calculator in the **Calculator Explorer** tab.
 4. On the calculator, press `PRGM` → select `PODCALC` → press `ENTER`.
 
-### Option B: Paste from Source (`src/PODCALC.tibasic`)
+### Option B: Paste from Source (`src/PODHELP.tibasic`)
 See [`docs/INSTALL_TI_CONNECT.md`](docs/INSTALL_TI_CONNECT.md) for step-by-step instructions on pasting the plain-text source into TI Connect CE and exporting a `.8xp` binary.
 
 ---
