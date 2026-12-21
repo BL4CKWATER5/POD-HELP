@@ -1,4 +1,4 @@
-# PODCALC Mathematical Specification & Logic
+# PODHELP Mathematical Specification & Logic
 
 This document details every calculation and rounding behavior implemented in `src/PODCALC.tibasic`.
 
